@@ -1,0 +1,56 @@
+digraph UseCase {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=20, label="Use Case Diagram – SISWAQU\n ", labelloc=t, pad=0.4, nodesep=0.22, ranksep=0.9, bgcolor=white, newrank=true];
+  node  [fontname="Helvetica", fontsize=12];
+  edge  [fontname="Helvetica", fontsize=10, color="#444444", arrowhead=none];
+
+  // Aktor
+  node [shape=none, image="actor.png", imagepos=tc, labelloc=b, height=1.1, width=0.9, fixedsize=true];
+  Pengguna [label="Pengguna"];
+  Admin    [label="Admin"];
+  Guru     [label="Guru"];
+  Siswa    [label="Siswa"];
+
+  subgraph cluster_sistem {
+    label="SISWAQU – Sistem Informasi Akademik"; fontsize=14; style="rounded"; color="#2F5BB7"; penwidth=1.5;
+    node [shape=ellipse, image="", style=filled, fillcolor="#EEF4FF", color="#2F5BB7", fixedsize=true, height=0.55, width=2.5, labelloc=c];
+
+    UC1  [label="Login"];
+    UC2  [label="Logout"];
+    UC3  [label="Ganti Password"];
+    UC4  [label="Lihat Dashboard"];
+
+    UC10 [label="Kelola Akun Pengguna"];
+    UC5  [label="Kelola Data Kelas"];
+    UC6  [label="Kelola Mata Pelajaran"];
+    UC7  [label="Kelola Data Guru"];
+    UC8  [label="Kelola Data Siswa"];
+    UC9  [label="Kelola Pengajaran"];
+
+    UC14 [label="Cetak Laporan Nilai (PDF)"];
+    UC12 [label="Input Nilai Siswa"];
+    UC13 [label="Lihat Nilai Kelas"];
+
+    UC15 [label="Lihat Nilai Sendiri"];
+    UC16 [label="Cetak Rapor (PDF)"];
+
+    UC11 [label="Buat Akun Login\nOtomatis"];
+
+    edge [style=dashed, arrowhead=vee, color="#2F5BB7", fontcolor="#2F5BB7"];
+    UC7  -> UC11 [label="«include»"];
+    UC8  -> UC11 [label="«include»"];
+    UC16 -> UC15 [label="«extend»", constraint=false];
+  }
+
+  // Generalisasi: Admin, Guru, Siswa adalah Pengguna
+  edge [style=solid, dir=back, arrowtail=empty, arrowhead=none, color="#444444"];
+  Pengguna -> {Admin Guru Siswa};
+
+  // Asosiasi aktor
+  edge [dir=forward, arrowtail=none, arrowhead=none];
+  Pengguna -> {UC1 UC2 UC3 UC4};
+  Admin -> {UC10 UC5 UC6 UC7 UC8 UC9 UC14};
+  Guru  -> {UC14 UC12 UC13};
+  Siswa -> {UC15 UC16};
+
+  {rank=same; UC1; UC2; UC3; UC4; UC10; UC5; UC6; UC7; UC8; UC9; UC14; UC12; UC13; UC15; UC16;}
+}
