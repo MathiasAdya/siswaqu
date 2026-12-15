@@ -1,0 +1,28 @@
+// Arsitektur MVC My Student Portal – dot -Tpng -Gdpi=150 arsitektur.dot -o ../ArsitekturMVC.png
+digraph MVC {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=20, label="Arsitektur MVC My Student Portal (Laravel 11)\n ", labelloc=t, pad=0.4, nodesep=0.45, ranksep=0.7, bgcolor=white];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, fillcolor="#EEF4FF", color="#2F5BB7", penwidth=1.4, margin="0.2,0.12"];
+  edge  [fontname="Helvetica", fontsize=10, color="#444444"];
+
+  browser [label="Browser\n(Admin / Guru / Siswa)", shape=box, fillcolor="#FFF7E6", color="#B45309"];
+  route   [label="routes/web.php\n/admin/*  /guru/*  /siswa/*"];
+  mw      [label="Middleware\nauth  →  role:admin|guru|siswa\n(+ Gate kelola-nilai)", fillcolor="#FDECEC", color="#B91C1C"];
+  ctrl    [label="Controller\nAuth, Admin, Guru, Siswa\n(validasi $request->validate)"];
+  model   [label="Model Eloquent\nUser, Guru, Siswa, Kelas,\nMataPelajaran, Pengajaran, Nilai"];
+  db      [label="MySQL\ndatabase siswaqu\n(7 tabel utama)", shape=cylinder, fillcolor="#E8F5E9", color="#15803D"];
+  view    [label="View Blade\nlayouts/app (sidebar per role)\n+ Bootstrap 5, Chart.js"];
+  pdf     [label="dompdf\n(laporan & rapor PDF)"];
+
+  browser -> route [label="HTTP request"];
+  route -> mw;
+  mw -> ctrl [label="lolos"];
+  mw -> browser [label="403 / redirect /login", style=dashed, color="#B91C1C", fontcolor="#B91C1C", constraint=false];
+  ctrl -> model [label="query / simpan"];
+  model -> db [dir=both];
+  ctrl -> view [label="data"];
+  ctrl -> pdf;
+  view -> browser [label="HTML", constraint=false];
+  pdf -> browser [label="file PDF", constraint=false];
+  { rank=same; pdf; view; }
+  
+}

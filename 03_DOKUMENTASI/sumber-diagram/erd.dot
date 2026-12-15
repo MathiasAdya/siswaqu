@@ -1,0 +1,94 @@
+// ERD My Student Portal – dirender dengan: dot -Tpng -Gdpi=150 erd.dot -o ../../02_DATABASE/ERD.png
+digraph ERD {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=22, label="ERD Database siswaqu – My Student Portal (Tim Mau Lulus)\n ", labelloc=t,
+         pad=0.4, nodesep=0.6, ranksep=1.3, bgcolor=white, splines=spline];
+  node  [shape=plain, fontname="Helvetica", fontsize=12];
+  edge  [fontname="Helvetica", fontsize=11, color="#2F5BB7", penwidth=1.4, arrowsize=0.9];
+
+  users [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#13315C">
+    <tr><td bgcolor="#13315C" colspan="3"><font color="white"><b>users</b></font></td></tr>
+    <tr><td align="left"><b>PK</b></td><td align="left">id</td><td port="id" align="left"><font color="#666666">bigint</font></td></tr>
+    <tr><td align="left"></td><td align="left">name</td><td align="left"><font color="#666666">varchar(255)</font></td></tr>
+    <tr><td align="left"><b>UK</b></td><td align="left">email</td><td align="left"><font color="#666666">varchar(255)</font></td></tr>
+    <tr><td align="left"></td><td align="left">password</td><td align="left"><font color="#666666">varchar (hash)</font></td></tr>
+    <tr><td align="left"></td><td align="left">role</td><td align="left"><font color="#666666">enum(admin,guru,siswa)</font></td></tr>
+    <tr><td align="left"></td><td align="left">remember_token</td><td align="left"><font color="#666666">varchar(100)</font></td></tr>
+  </table>>];
+
+  guru [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#13315C">
+    <tr><td bgcolor="#13315C" colspan="3"><font color="white"><b>guru</b></font></td></tr>
+    <tr><td align="left"><b>PK</b></td><td align="left">id</td><td port="id" align="left"><font color="#666666">bigint</font></td></tr>
+    <tr><td port="user" align="left"><b>FK</b></td><td align="left">user_id</td><td align="left"><font color="#666666">→ users.id</font></td></tr>
+    <tr><td align="left"><b>UK</b></td><td align="left">nip</td><td align="left"><font color="#666666">varchar(30)</font></td></tr>
+    <tr><td align="left"></td><td align="left">nama</td><td align="left"><font color="#666666">varchar(255)</font></td></tr>
+    <tr><td align="left"></td><td align="left">jenis_kelamin</td><td align="left"><font color="#666666">enum(L,P)</font></td></tr>
+    <tr><td align="left"></td><td align="left">no_hp</td><td align="left"><font color="#666666">varchar(20)</font></td></tr>
+    <tr><td align="left"></td><td align="left">alamat</td><td align="left"><font color="#666666">text</font></td></tr>
+  </table>>];
+
+  kelas [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#13315C">
+    <tr><td bgcolor="#13315C" colspan="3"><font color="white"><b>kelas</b></font></td></tr>
+    <tr><td align="left"><b>PK</b></td><td align="left">id</td><td port="id" align="left"><font color="#666666">bigint</font></td></tr>
+    <tr><td align="left"><b>UK</b></td><td align="left">nama_kelas</td><td align="left"><font color="#666666">varchar(50)</font></td></tr>
+    <tr><td align="left"></td><td align="left">tingkat</td><td align="left"><font color="#666666">tinyint (10/11/12)</font></td></tr>
+    <tr><td port="wali" align="left"><b>FK</b></td><td align="left">wali_kelas_id</td><td align="left"><font color="#666666">→ guru.id (nullable)</font></td></tr>
+  </table>>];
+
+  siswa [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#13315C">
+    <tr><td bgcolor="#13315C" colspan="3"><font color="white"><b>siswa</b></font></td></tr>
+    <tr><td align="left"><b>PK</b></td><td align="left">id</td><td port="id" align="left"><font color="#666666">bigint</font></td></tr>
+    <tr><td port="user" align="left"><b>FK</b></td><td align="left">user_id</td><td align="left"><font color="#666666">→ users.id</font></td></tr>
+    <tr><td port="kelas" align="left"><b>FK</b></td><td align="left">kelas_id</td><td align="left"><font color="#666666">→ kelas.id</font></td></tr>
+    <tr><td align="left"><b>UK</b></td><td align="left">nis</td><td align="left"><font color="#666666">varchar(20)</font></td></tr>
+    <tr><td align="left"></td><td align="left">nama</td><td align="left"><font color="#666666">varchar(255)</font></td></tr>
+    <tr><td align="left"></td><td align="left">jenis_kelamin</td><td align="left"><font color="#666666">enum(L,P)</font></td></tr>
+    <tr><td align="left"></td><td align="left">tanggal_lahir</td><td align="left"><font color="#666666">date</font></td></tr>
+    <tr><td align="left"></td><td align="left">alamat</td><td align="left"><font color="#666666">text</font></td></tr>
+  </table>>];
+
+  mata_pelajaran [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#13315C">
+    <tr><td bgcolor="#13315C" colspan="3"><font color="white"><b>mata_pelajaran</b></font></td></tr>
+    <tr><td align="left"><b>PK</b></td><td align="left">id</td><td port="id" align="left"><font color="#666666">bigint</font></td></tr>
+    <tr><td align="left"><b>UK</b></td><td align="left">kode_mapel</td><td align="left"><font color="#666666">varchar(20)</font></td></tr>
+    <tr><td align="left"></td><td align="left">nama_mapel</td><td align="left"><font color="#666666">varchar(255)</font></td></tr>
+    <tr><td align="left"></td><td align="left">kkm</td><td align="left"><font color="#666666">tinyint (0–100)</font></td></tr>
+  </table>>];
+
+  pengajaran [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#13315C">
+    <tr><td bgcolor="#13315C" colspan="3"><font color="white"><b>pengajaran</b></font></td></tr>
+    <tr><td align="left"><b>PK</b></td><td align="left">id</td><td port="id" align="left"><font color="#666666">bigint</font></td></tr>
+    <tr><td port="guru" align="left"><b>FK</b></td><td align="left">guru_id</td><td align="left"><font color="#666666">→ guru.id</font></td></tr>
+    <tr><td port="kelas" align="left"><b>FK</b></td><td align="left">kelas_id</td><td align="left"><font color="#666666">→ kelas.id</font></td></tr>
+    <tr><td port="mapel" align="left"><b>FK</b></td><td align="left">mapel_id</td><td align="left"><font color="#666666">→ mata_pelajaran.id</font></td></tr>
+    <tr><td align="left"></td><td align="left">tahun_ajaran</td><td align="left"><font color="#666666">varchar(9)</font></td></tr>
+    <tr><td align="left"></td><td align="left">semester</td><td align="left"><font color="#666666">enum(ganjil,genap)</font></td></tr>
+    <tr><td colspan="3" align="left"><font color="#B45309" point-size="10">UK (kelas_id, mapel_id, tahun_ajaran, semester)</font></td></tr>
+  </table>>];
+
+  nilai [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#13315C">
+    <tr><td bgcolor="#13315C" colspan="3"><font color="white"><b>nilai</b></font></td></tr>
+    <tr><td align="left"><b>PK</b></td><td align="left">id</td><td port="id" align="left"><font color="#666666">bigint</font></td></tr>
+    <tr><td port="siswa" align="left"><b>FK</b></td><td align="left">siswa_id</td><td align="left"><font color="#666666">→ siswa.id</font></td></tr>
+    <tr><td port="peng" align="left"><b>FK</b></td><td align="left">pengajaran_id</td><td align="left"><font color="#666666">→ pengajaran.id</font></td></tr>
+    <tr><td align="left"></td><td align="left">nilai_tugas</td><td align="left"><font color="#666666">decimal(5,2)</font></td></tr>
+    <tr><td align="left"></td><td align="left">nilai_uts</td><td align="left"><font color="#666666">decimal(5,2)</font></td></tr>
+    <tr><td align="left"></td><td align="left">nilai_uas</td><td align="left"><font color="#666666">decimal(5,2)</font></td></tr>
+    <tr><td align="left"></td><td align="left">nilai_akhir</td><td align="left"><font color="#666666">decimal(5,2)</font></td></tr>
+    <tr><td colspan="3" align="left"><font color="#B45309" point-size="10">UK (siswa_id, pengajaran_id)</font></td></tr>
+  </table>>];
+
+  // Relasi (1 ──< N)
+  users:id:e -> guru:user:w          [label="1 : 1", arrowhead=tee, arrowtail=tee, dir=both];
+  users:id:e -> siswa:user:w         [label="1 : 1", arrowhead=tee, arrowtail=tee, dir=both];
+  guru:id:e -> kelas:wali:w          [label="1 : 0..1 (wali)", arrowhead=odot, arrowtail=tee, dir=both, style=dashed];
+  kelas:id:e -> siswa:kelas:w        [label="1 : N", arrowhead=crow, arrowtail=tee, dir=both];
+  guru:id:e -> pengajaran:guru:w     [label="1 : N", arrowhead=crow, arrowtail=tee, dir=both];
+  kelas:id:e -> pengajaran:kelas:w   [label="1 : N", arrowhead=crow, arrowtail=tee, dir=both];
+  mata_pelajaran:id:e -> pengajaran:mapel:w [label="1 : N", arrowhead=crow, arrowtail=tee, dir=both];
+  siswa:id:e -> nilai:siswa:w        [label="1 : N", arrowhead=crow, arrowtail=tee, dir=both];
+  pengajaran:id:e -> nilai:peng:w    [label="1 : N", arrowhead=crow, arrowtail=tee, dir=both];
+
+  { rank=same; users; mata_pelajaran; }
+  { rank=same; guru; kelas; }
+  { rank=same; siswa; pengajaran; }
+}
