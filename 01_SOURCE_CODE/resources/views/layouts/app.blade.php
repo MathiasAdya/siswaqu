@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Dashboard') · SISWAQU</title>
+    <title>@yield('title', 'Dashboard') · My Student Portal</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
@@ -17,7 +17,11 @@
         .sidebar .nav-heading { color: #8ea6c9; font-size: .72rem; text-transform: uppercase; letter-spacing: 1px; }
         .stat-card .icon { width: 48px; height: 48px; border-radius: .75rem; display: grid; place-items: center; font-size: 1.4rem; }
         .table-nilai input { max-width: 90px; }
-        @media (min-width: 992px) { .offcanvas-lg.sidebar { position: sticky; top: 0; height: 100vh; } }
+        @media (min-width: 992px) {
+            .offcanvas-lg.sidebar { position: sticky; top: 0; height: 100vh; }
+            /* Warna sidebar tetap penuh sampai bawah walaupun halaman panjang */
+            body { background: linear-gradient(to right, #13315c var(--sidebar-w), #f4f6fa var(--sidebar-w)); }
+        }
         @media print { .sidebar, .navbar, .no-print { display: none !important; } }
     </style>
     @stack('styles')
@@ -27,7 +31,7 @@
 <div class="d-flex">
     <aside class="sidebar offcanvas-lg offcanvas-start flex-shrink-0 p-3" tabindex="-1" id="sidebar" aria-label="Menu utama">
         <div class="d-flex align-items-center justify-content-between mb-4">
-            <a href="{{ route($user->dashboardRoute()) }}" class="brand text-decoration-none fs-5"><i class="bi bi-mortarboard-fill me-1"></i> SISWAQU</a>
+            <a href="{{ route($user->dashboardRoute()) }}" class="brand text-decoration-none text-nowrap" style="font-size:1.08rem"><i class="bi bi-mortarboard-fill me-1"></i> My Student Portal</a>
             <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Tutup menu"></button>
         </div>
         @include('partials.menu', ['role' => $user->role])

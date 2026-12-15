@@ -1,5 +1,5 @@
 digraph UseCase {
-  graph [rankdir=LR, fontname="Helvetica", fontsize=20, label="Use Case Diagram – SISWAQU\n ", labelloc=t, pad=0.4, nodesep=0.22, ranksep=0.9, bgcolor=white, newrank=true];
+  graph [rankdir=LR, fontname="Helvetica", fontsize=20, label="Use Case Diagram – My Student Portal\n ", labelloc=t, pad=0.4, nodesep=0.22, ranksep=0.9, bgcolor=white, newrank=true];
   node  [fontname="Helvetica", fontsize=12];
   edge  [fontname="Helvetica", fontsize=10, color="#444444", arrowhead=none];
 
@@ -11,7 +11,7 @@ digraph UseCase {
   Siswa    [label="Siswa"];
 
   subgraph cluster_sistem {
-    label="SISWAQU – Sistem Informasi Akademik"; fontsize=14; style="rounded"; color="#2F5BB7"; penwidth=1.5;
+    label="My Student Portal – Sistem Informasi Akademik"; fontsize=14; style="rounded"; color="#2F5BB7"; penwidth=1.5;
     node [shape=ellipse, image="", style=filled, fillcolor="#EEF4FF", color="#2F5BB7", fixedsize=true, height=0.55, width=2.5, labelloc=c];
 
     UC1  [label="Login"];

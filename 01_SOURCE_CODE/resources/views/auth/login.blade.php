@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Login · SISWAQU</title>
+    <title>Login · My Student Portal</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 </head>
@@ -11,11 +11,14 @@
 <main class="container" style="max-width: 420px">
     <div class="text-center mb-4">
         <i class="bi bi-mortarboard-fill text-primary" style="font-size:3rem"></i>
-        <h1 class="h3 fw-bold mb-0">SISWAQU</h1>
+        <h1 class="h3 fw-bold mb-0">My Student Portal</h1>
         <p class="text-secondary">Sistem Informasi Akademik</p>
     </div>
     <div class="card shadow-sm border-0">
         <div class="card-body p-4">
+            @if (session('success'))
+                <div class="alert alert-success py-2 small"><i class="bi bi-check-circle"></i> {{ session('success') }}</div>
+            @endif
             <form method="POST" action="{{ url('/login') }}" novalidate>
                 @csrf
                 <div class="mb-3">

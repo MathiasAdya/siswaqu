@@ -1,0 +1,6 @@
+@extends('errors.layout')
+@section('kode', '419')
+@section('ikon', 'hourglass-bottom')
+@section('warna', 'secondary')
+@section('judul', 'Sesi berakhir')
+@section('pesan', 'Halaman terlalu lama dibiarkan sehingga token keamanannya kedaluwarsa. Muat ulang halaman lalu coba lagi.')

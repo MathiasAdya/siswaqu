@@ -1,4 +1,4 @@
-# SISWAQU – Sistem Informasi Akademik (Tim Mau Lulus)
+# My Student Portal – Sistem Informasi Akademik (Tim Mau Lulus)
 
 Aplikasi web Laravel 11 + MySQL + Bootstrap 5. Peran: admin, guru, siswa.
 
@@ -14,7 +14,19 @@ Akun demo (password `password`): `admin@siswaqu.test`, `guru@siswaqu.test`, `sis
 
 ## Pengujian
 Buat database kosong `siswaqu_test`, lalu jalankan `php artisan test`
-(52 kasus uji black-box: BB-01–BB-30 Paket C di `PaketCTest`, BB-31–BB-52 Paket B di `PaketBTest`).
+(71 kasus uji black-box: BB-01–BB-30 Paket C di `PaketCTest`, BB-31–BB-52 Paket B di `PaketBTest`,
+BB-53–BB-71 Paket A di `PaketATest`).
+
+## Fitur Paket A – Fondasi, auth, integrasi
+| Route | Peran | Fitur |
+|---|---|---|
+| `/login`, `/logout` | semua | Login email + password (dibatasi 10 percobaan/menit), redirect ke dashboard sesuai role, logout dengan pesan |
+| `/profil/password` | semua | Ganti password (wajib password lama, minimal 8 karakter, konfirmasi) |
+| `/admin/users` | admin | Kelola akun: cari, filter role, tambah akun admin, ubah nama/email, reset password (ke NIP/NIS/`password` atau password baru), hapus akun admin |
+| – | – | `RoleMiddleware` (`role:admin`, `role:guru`, `role:siswa`), layout Bootstrap 5 responsif dengan sidebar per role, halaman error 403/404/419/500 |
+
+Akun guru dan siswa tidak bisa dihapus dari menu Akun user (dihapus lewat menu Guru/Siswa supaya datanya ikut terhapus).
+Admin juga tidak bisa menghapus akunnya sendiri atau admin terakhir.
 
 ## Fitur Paket B – Data master (admin)
 | Route | Peran | Fitur |
