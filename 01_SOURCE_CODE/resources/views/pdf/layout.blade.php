@@ -23,10 +23,10 @@
 </head>
 <body>
 <div class="kop">
-    <h1>SISWAQU – Sistem Informasi Akademik</h1>
+    <h1>My Student Portal – Sistem Informasi Akademik</h1>
     <p>Dokumen dibuat otomatis pada {{ now()->translatedFormat('d F Y H:i') }} WIB</p>
 </div>
 @yield('content')
-<div class="footer">SISWAQU · @yield('title')</div>
+<div class="footer">My Student Portal · @yield('title')</div>
 </body>
 </html>
