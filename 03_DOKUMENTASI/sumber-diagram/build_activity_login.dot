@@ -1,0 +1,49 @@
+digraph Login {
+  label="Activity Diagram – Login\n ";
+  graph [fontname="Helvetica", fontsize=18, labelloc=t, pad=0.4, nodesep=0.4, ranksep=0.35, bgcolor=white];
+  node  [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", margin="0.18,0.08"];
+  edge  [fontname="Helvetica", fontsize=10, color="#444444", arrowhead=vee, arrowsize=0.8];
+  start [shape=circle, style=filled, fillcolor=black, label="", width=0.25, fixedsize=true];
+  stop  [shape=doublecircle, style=filled, fillcolor=black, color=black, label="", width=0.18, fixedsize=true];
+  subgraph cluster_legend {
+    label="Keterangan"; fontsize=10; style=rounded; color="#BBBBBB"; rank=sink;
+    L1 [label="Aksi pengguna", fillcolor="#DCE8FF", color="#2F5BB7", fontsize=9];
+    L2 [label="Aksi sistem", fillcolor="#F1F1F1", color="#777777", fontsize=9];
+    L1 -> L2 [style=invis];
+  }
+
+  node [fillcolor="#DCE8FF", color="#2F5BB7"];
+  a1 [label="Pengguna membuka halaman login"];
+  a2 [label="Mengisi email dan password,\nklik Masuk"];
+  a3 [label="Memperbaiki isian"];
+  a9 [label="Melihat dashboard sesuai role"];
+
+  node [fillcolor="#F1F1F1", color="#777777"];
+  s1 [label="Validasi input\n(wajib diisi, format email)"];
+  s2 [label="Tampilkan pesan error validasi"];
+  s3 [label="Cocokkan email & password (hash)\ndi tabel users"];
+  s4 [label="Tampilkan pesan\n\"Email atau password salah\""];
+  s5 [label="Buat session login"];
+  r1 [label="Arahkan ke\nDashboard Admin"];
+  r2 [label="Arahkan ke\nDashboard Guru"];
+  r3 [label="Arahkan ke\nDashboard Siswa"];
+
+  node [shape=diamond, style=filled, fillcolor="#FFF4D6", color="#C58A00", label="", width=0.45, height=0.45, fixedsize=true];
+  d1; d2; d3;
+  m1 [shape=diamond, fillcolor="#FFF4D6", width=0.35, height=0.35];
+
+  start -> a1 -> a2 -> s1 -> d1;
+  d1 -> s2 [label=" tidak valid"];
+  s2 -> a3 -> a2;
+  d1 -> s3 [label=" valid"];
+  s3 -> d2;
+  d2 -> s4 [label=" tidak cocok"];
+  s4 -> a3;
+  d2 -> s5 [label=" cocok"];
+  s5 -> d3 [xlabel="cek role "];
+  d3 -> r1 [label=" admin"];
+  d3 -> r2 [label=" guru"];
+  d3 -> r3 [label=" siswa"];
+  r1 -> m1; r2 -> m1; r3 -> m1;
+  m1 -> a9 -> stop;
+}

@@ -1,0 +1,43 @@
+digraph TambahSiswa {
+  label="Activity Diagram – Kelola Data Siswa (Tambah Siswa)\n ";
+  graph [fontname="Helvetica", fontsize=18, labelloc=t, pad=0.4, nodesep=0.4, ranksep=0.35, bgcolor=white];
+  node  [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", margin="0.18,0.08"];
+  edge  [fontname="Helvetica", fontsize=10, color="#444444", arrowhead=vee, arrowsize=0.8];
+  start [shape=circle, style=filled, fillcolor=black, label="", width=0.25, fixedsize=true];
+  stop  [shape=doublecircle, style=filled, fillcolor=black, color=black, label="", width=0.18, fixedsize=true];
+  subgraph cluster_legend {
+    label="Keterangan"; fontsize=10; style=rounded; color="#BBBBBB"; rank=sink;
+    L1 [label="Aksi pengguna", fillcolor="#DCE8FF", color="#2F5BB7", fontsize=9];
+    L2 [label="Aksi sistem", fillcolor="#F1F1F1", color="#777777", fontsize=9];
+    L1 -> L2 [style=invis];
+  }
+
+  node [fillcolor="#DCE8FF", color="#2F5BB7"];
+  a1 [label="Admin membuka menu Data Siswa"];
+  a2 [label="Klik Tambah Siswa"];
+  a3 [label="Mengisi NIS, nama, email, kelas,\njenis kelamin, tanggal lahir, alamat"];
+  a4 [label="Klik Simpan"];
+  a5 [label="Memperbaiki isian"];
+  a9 [label="Melihat siswa baru di daftar"];
+
+  node [fillcolor="#F1F1F1", color="#777777"];
+  s1 [label="Tampilkan daftar siswa\n(cari, filter kelas, pagination)"];
+  s2 [label="Tampilkan form siswa\nbeserta pilihan kelas"];
+  s3 [label="Validasi data: wajib diisi, NIS & email unik,\nkelas terdaftar, tanggal lahir valid"];
+  s4 [label="Tampilkan form kembali\ndengan pesan error"];
+  s5 [label="Mulai transaksi database"];
+  s6 [label="Buat akun di tabel users\n(role = siswa, password awal = NIS)"];
+  s7 [label="Simpan data ke tabel siswa"];
+  s8 [label="Commit transaksi"];
+  s9 [label="Kembali ke daftar siswa\ndengan pesan sukses"];
+
+  node [shape=diamond, style=filled, fillcolor="#FFF4D6", color="#C58A00", label="", width=0.45, height=0.45, fixedsize=true];
+  d1;
+
+  start -> a1 -> s1 -> a2 -> s2 -> a3 -> m0 -> a4 -> s3 -> d1;
+  d1 -> s4 [label=" tidak valid"];
+  s4 -> a5;
+  a5 -> m0 [weight=0];
+  d1 -> s5 [label=" valid"];
+  s5 -> s6 -> s7 -> s8 -> s9 -> a9 -> stop;
+}

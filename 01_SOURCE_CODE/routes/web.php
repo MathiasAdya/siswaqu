@@ -25,6 +25,16 @@ Route::middleware('auth')->group(function () {
         Route::get('/laporan/pdf', [Admin\LaporanController::class, 'pdf'])->name('laporan.pdf');
     });
 
+    // ---- Paket B: data master (admin) ----
+    // parameters() dipakai karena Laravel salah menebak bentuk tunggal kata Indonesia ("kelas" -> "kela").
+    Route::prefix('admin')->name('admin.')->middleware('role:admin')->group(function () {
+        Route::resource('kelas', Admin\KelasController::class)->except('show')->parameters(['kelas' => 'kelas']);
+        Route::resource('mapel', Admin\MataPelajaranController::class)->except('show')->parameters(['mapel' => 'mapel']);
+        Route::resource('guru', Admin\GuruController::class)->except('show')->parameters(['guru' => 'guru']);
+        Route::resource('siswa', Admin\SiswaController::class)->except('show')->parameters(['siswa' => 'siswa']);
+        Route::resource('pengajaran', Admin\PengajaranController::class)->except('show')->parameters(['pengajaran' => 'pengajaran']);
+    });
+
     Route::prefix('guru')->name('guru.')->middleware('role:guru')->group(function () {
         Route::get('/dashboard', Guru\DashboardController::class)->name('dashboard');
         Route::get('/nilai', [Guru\NilaiController::class, 'index'])->name('nilai.index');

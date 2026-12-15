@@ -13,7 +13,21 @@ php artisan serve
 Akun demo (password `password`): `admin@siswaqu.test`, `guru@siswaqu.test`, `siswa@siswaqu.test`.
 
 ## Pengujian
-Buat database kosong `siswaqu_test`, lalu jalankan `php artisan test` (30 kasus uji black-box Paket C).
+Buat database kosong `siswaqu_test`, lalu jalankan `php artisan test`
+(52 kasus uji black-box: BB-01–BB-30 Paket C di `PaketCTest`, BB-31–BB-52 Paket B di `PaketBTest`).
+
+## Fitur Paket B – Data master (admin)
+| Route | Peran | Fitur |
+|---|---|---|
+| `/admin/kelas` | admin | CRUD kelas + wali kelas (satu guru hanya wali di satu kelas), cari & filter tingkat |
+| `/admin/mapel` | admin | CRUD mata pelajaran + KKM, kode otomatis huruf besar |
+| `/admin/guru` | admin | CRUD guru; akun login role guru dibuat otomatis (password awal = NIP) |
+| `/admin/siswa` | admin | CRUD siswa + cari, filter kelas, pagination; akun role siswa dibuat otomatis (password awal = NIS) |
+| `/admin/pengajaran` | admin | Atur guru → kelas + mapel + periode; dasar hak input nilai guru (Paket C) |
+
+Data yang masih dipakai tidak bisa dihapus (muncul pesan, bukan error): kelas yang masih punya siswa/pengajaran,
+mapel yang dipakai pengajaran, guru yang masih mengajar/menjadi wali, siswa atau pengajaran yang sudah punya nilai.
+Kelas pada pengajaran yang sudah bernilai juga tidak bisa diganti.
 
 ## Fitur Paket C – Nilai, dashboard, laporan
 | Route | Peran | Fitur |

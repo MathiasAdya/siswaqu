@@ -1,0 +1,41 @@
+digraph LihatNilai {
+  label="Activity Diagram – Lihat Nilai (Siswa)\n ";
+  graph [fontname="Helvetica", fontsize=18, labelloc=t, pad=0.4, nodesep=0.4, ranksep=0.35, bgcolor=white];
+  node  [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", margin="0.18,0.08"];
+  edge  [fontname="Helvetica", fontsize=10, color="#444444", arrowhead=vee, arrowsize=0.8];
+  start [shape=circle, style=filled, fillcolor=black, label="", width=0.25, fixedsize=true];
+  stop  [shape=doublecircle, style=filled, fillcolor=black, color=black, label="", width=0.18, fixedsize=true];
+  subgraph cluster_legend {
+    label="Keterangan"; fontsize=10; style=rounded; color="#BBBBBB"; rank=sink;
+    L1 [label="Aksi pengguna", fillcolor="#DCE8FF", color="#2F5BB7", fontsize=9];
+    L2 [label="Aksi sistem", fillcolor="#F1F1F1", color="#777777", fontsize=9];
+    L1 -> L2 [style=invis];
+  }
+
+  node [fillcolor="#DCE8FF", color="#2F5BB7"];
+  a1 [label="Siswa login dan membuka menu Nilai Saya"];
+  a2 [label="Melihat tabel nilai"];
+  a3 [label="Klik Cetak Rapor"];
+  a4 [label="Mengunduh rapor PDF"];
+
+  node [fillcolor="#F1F1F1", color="#777777"];
+  s1 [label="Ambil data siswa dari akun yang login"];
+  s2 [label="Ambil nilai siswa beserta mapel, KKM,\ntahun ajaran, dan semester"];
+  s3 [label="Tampilkan pesan \"Belum ada nilai\""];
+  s4 [label="Tentukan status Tuntas\njika nilai akhir ≥ KKM"];
+  s5 [label="Tampilkan tabel nilai per mapel"];
+  s6 [label="Buat file PDF rapor"];
+
+  node [shape=diamond, style=filled, fillcolor="#FFF4D6", color="#C58A00", label="", width=0.45, height=0.45, fixedsize=true];
+  d1; d2; m1;
+
+  start -> a1 -> s1 -> s2 -> d1;
+  d1 -> s3 [label=" belum ada"];
+  s3 -> stop;
+  d1 -> s4 [label=" ada"];
+  s4 -> s5 -> a2 -> d2;
+  d2 -> a3 [label=" cetak rapor"];
+  a3 -> s6 -> a4 -> m1;
+  d2 -> m1 [label=" selesai"];
+  m1 -> stop;
+}
