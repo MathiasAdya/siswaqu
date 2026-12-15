@@ -4,7 +4,7 @@
 <div class="card border-0 shadow-sm" style="max-width: 520px">
     <div class="card-body">
         <h1 class="h5 mb-3">Ganti password</h1>
-        <form method="POST" action="{{ route('password.update') }}">
+        <form method="POST" action="{{ route('password.update') }}" novalidate>
             @csrf @method('PUT')
             <div class="mb-3">
                 <label class="form-label" for="current_password">Password lama</label>

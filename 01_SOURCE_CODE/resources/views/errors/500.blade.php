@@ -1,0 +1,6 @@
+@extends('errors.layout')
+@section('kode', '500')
+@section('ikon', 'exclamation-octagon')
+@section('warna', 'danger')
+@section('judul', 'Terjadi kesalahan server')
+@section('pesan', 'Maaf, ada yang tidak beres di sistem. Silakan coba beberapa saat lagi.')
