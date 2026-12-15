@@ -18,6 +18,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/profil/password', [PasswordController::class, 'edit'])->name('password.edit');
     Route::put('/profil/password', [PasswordController::class, 'update'])->name('password.update');
 
+    // ---- Paket A: kelola akun user + reset password ----
+    Route::prefix('admin')->name('admin.')->middleware('role:admin')->group(function () {
+        Route::resource('users', Admin\UserController::class)->except('show');
+        Route::put('/users/{user}/password', [Admin\UserController::class, 'resetPassword'])->name('users.password');
+    });
+
     // ---- Paket C: dashboard, nilai, laporan ----
     Route::prefix('admin')->name('admin.')->middleware('role:admin')->group(function () {
         Route::get('/dashboard', Admin\DashboardController::class)->name('dashboard');
